@@ -63,11 +63,11 @@ footer{background:#102f40;color:#d9e5e2;padding:42px 0 38px;font-size:12px}
   .use-icon{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
   .use-card:hover .use-icon{transform:rotate(-8deg) scale(1.08);box-shadow:0 8px 20px rgba(23,107,102,.15)}
   html.motion-ready .compare td .compare-dot,html.motion-ready .compare td .compare-dash{display:inline-block;opacity:0;transform:translateY(5px) scale(.78)}
-  html.motion-ready .compare.reveal.is-visible td .compare-dot{animation:compare-dot-in .34s cubic-bezier(.18,.8,.25,1.35) both;animation-delay:calc(var(--row-delay,0ms) + var(--column-delay,0ms))}
+  html.motion-ready .compare.reveal.is-visible td .compare-dot{animation:compare-dot-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--row-delay,0ms) + var(--column-delay,0ms))}
   html.motion-ready .compare.reveal.is-visible td .compare-dash{animation:compare-dash-in .24s ease-out both;animation-delay:var(--row-delay,0ms)}
-  .compare tbody tr:nth-child(1){--row-delay:0ms}.compare tbody tr:nth-child(2){--row-delay:260ms}.compare tbody tr:nth-child(3){--row-delay:520ms}
-  .compare tbody tr:nth-child(4){--row-delay:780ms}.compare tbody tr:nth-child(5){--row-delay:1040ms}.compare tbody tr:nth-child(6){--row-delay:1300ms}
-  .compare td:nth-child(2) .compare-dot{--column-delay:0ms}.compare td:nth-child(3) .compare-dot{--column-delay:120ms}.compare td:nth-child(4) .compare-dot{--column-delay:240ms}
+  .compare tbody tr:nth-child(1){--row-delay:0ms}.compare tbody tr:nth-child(2){--row-delay:560ms}.compare tbody tr:nth-child(3){--row-delay:1120ms}
+  .compare tbody tr:nth-child(4){--row-delay:1680ms}.compare tbody tr:nth-child(5){--row-delay:2240ms}.compare tbody tr:nth-child(6){--row-delay:2800ms}
+  .compare td:nth-child(2) .compare-dot{--column-delay:0ms}.compare td:nth-child(3) .compare-dot{--column-delay:420ms}.compare td:nth-child(4) .compare-dot{--column-delay:840ms}
 }
 @keyframes style-hero-drift{from{background-position:center,48% 48%}to{background-position:center,53% 52%}}
 @keyframes style-label-in{from{opacity:0;letter-spacing:.42em;transform:translateY(8px)}to{opacity:1;letter-spacing:.16em;transform:translateY(0)}}
