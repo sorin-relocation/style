@@ -62,13 +62,12 @@ footer{background:#102f40;color:#d9e5e2;padding:42px 0 38px;font-size:12px}
   .plan-visual:after{animation:style-ring 8s ease-in-out -4s infinite}
   .use-icon{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
   .use-card:hover .use-icon{transform:rotate(-8deg) scale(1.08);box-shadow:0 8px 20px rgba(23,107,102,.15)}
-  .compare.reveal tbody tr{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
-  .compare.reveal.is-visible tbody tr{opacity:1;transform:translateY(0)}
-  .compare.reveal.is-visible tbody tr:nth-child(2){transition-delay:.08s}
-  .compare.reveal.is-visible tbody tr:nth-child(3){transition-delay:.16s}
-  .compare.reveal.is-visible tbody tr:nth-child(4){transition-delay:.24s}
-  .compare.reveal.is-visible tbody tr:nth-child(5){transition-delay:.32s}
-  .compare.reveal.is-visible tbody tr:nth-child(6){transition-delay:.4s}
+  html.motion-ready .compare td .compare-dot,html.motion-ready .compare td .compare-dash{display:inline-block;opacity:0;transform:translateY(5px) scale(.78)}
+  html.motion-ready .compare.reveal.is-visible td .compare-dot{animation:compare-dot-in .34s cubic-bezier(.18,.8,.25,1.35) both;animation-delay:calc(var(--row-delay,0ms) + var(--column-delay,0ms))}
+  html.motion-ready .compare.reveal.is-visible td .compare-dash{animation:compare-dash-in .24s ease-out both;animation-delay:var(--row-delay,0ms)}
+  .compare tbody tr:nth-child(1){--row-delay:0ms}.compare tbody tr:nth-child(2){--row-delay:260ms}.compare tbody tr:nth-child(3){--row-delay:520ms}
+  .compare tbody tr:nth-child(4){--row-delay:780ms}.compare tbody tr:nth-child(5){--row-delay:1040ms}.compare tbody tr:nth-child(6){--row-delay:1300ms}
+  .compare td:nth-child(2) .compare-dot{--column-delay:0ms}.compare td:nth-child(3) .compare-dot{--column-delay:120ms}.compare td:nth-child(4) .compare-dot{--column-delay:240ms}
 }
 @keyframes style-hero-drift{from{background-position:center,48% 48%}to{background-position:center,53% 52%}}
 @keyframes style-label-in{from{opacity:0;letter-spacing:.42em;transform:translateY(8px)}to{opacity:1;letter-spacing:.16em;transform:translateY(0)}}
@@ -77,6 +76,8 @@ footer{background:#102f40;color:#d9e5e2;padding:42px 0 38px;font-size:12px}
 @keyframes style-ring{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.06);opacity:.95}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+@keyframes compare-dot-in{0%{opacity:0;transform:translateY(5px) scale(.68);color:#9fb2ac}65%{opacity:1;transform:translateY(-1px) scale(1.28);color:#176b66}100%{opacity:1;transform:translateY(0) scale(1);color:#176b66}}
+@keyframes compare-dash-in{from{opacity:0;transform:translateY(5px)}to{opacity:.62;transform:translateY(0)}}
 </style>
 </head>
 <body>
@@ -119,12 +120,12 @@ footer{background:#102f40;color:#d9e5e2;padding:42px 0 38px;font-size:12px}
 <section class="section"><div class="container">
 <div class="section-head"><div class="kicker">FIND YOUR STYLE</div><h2>どのスタイルが合う？</h2><p class="lead">ご希望の作業内容に合わせて、<br>目安となるスタイルをご案内します。</p></div>
 <div style="overflow-x:auto"><table class="compare"><thead><tr><th>ご希望の内容</th><th>ちょこ楽STYLE</th><th>おき楽STYLE</th><th>らく楽STYLE</th></tr></thead><tbody>
-<tr><td>荷造り・荷解き補助</td><td class="yes">●</td><td>—</td><td>—</td></tr>
-<tr><td>家具・家電の移動や設置</td><td class="yes">●</td><td>—</td><td>—</td></tr>
-<tr><td>家具・家電の運搬</td><td>—</td><td class="yes">●</td><td class="yes">●</td></tr>
-<tr><td>小規模・単身引越し</td><td>—</td><td class="yes">●</td><td class="yes">●</td></tr>
-<tr><td>搬出・搬入をおまかせ</td><td>—</td><td>—</td><td class="yes">●</td></tr>
-<tr><td class="other-help">なんでもお手伝い（可能なら）</td><td class="yes">●</td><td>—</td><td>—</td></tr>
+<tr><td>荷造り・荷解き補助</td><td class="yes"><span class="compare-dot" aria-hidden="true">●</span></td><td><span class="compare-dash" aria-hidden="true">—</span></td><td><span class="compare-dash" aria-hidden="true">—</span></td></tr>
+<tr><td>家具・家電の移動や設置</td><td class="yes"><span class="compare-dot" aria-hidden="true">●</span></td><td><span class="compare-dash" aria-hidden="true">—</span></td><td><span class="compare-dash" aria-hidden="true">—</span></td></tr>
+<tr><td>家具・家電の運搬</td><td><span class="compare-dash" aria-hidden="true">—</span></td><td class="yes"><span class="compare-dot" aria-hidden="true">●</span></td><td class="yes"><span class="compare-dot" aria-hidden="true">●</span></td></tr>
+<tr><td>小規模・単身引越し</td><td><span class="compare-dash" aria-hidden="true">—</span></td><td class="yes"><span class="compare-dot" aria-hidden="true">●</span></td><td class="yes"><span class="compare-dot" aria-hidden="true">●</span></td></tr>
+<tr><td>搬出・搬入をおまかせ</td><td><span class="compare-dash" aria-hidden="true">—</span></td><td><span class="compare-dash" aria-hidden="true">—</span></td><td class="yes"><span class="compare-dot" aria-hidden="true">●</span></td></tr>
+<tr><td class="other-help">なんでもお手伝い（可能なら）</td><td class="yes"><span class="compare-dot" aria-hidden="true">●</span></td><td><span class="compare-dash" aria-hidden="true">—</span></td><td><span class="compare-dash" aria-hidden="true">—</span></td></tr>
 </tbody></table></div>
 <p class="small-note" style="color:#718184;text-align:left">※表は各スタイルの主な内容です。<br>具体的な作業可否は荷物や現場条件により異なります。</p>
 </div></section>
